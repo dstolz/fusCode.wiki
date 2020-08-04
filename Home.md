@@ -61,37 +61,47 @@ There are two main objects (classes) in the +fus toolbox: `fus.Plane` (aka "Plan
 The Plane object is a handle class (don't worry if you don't know what this is exactly) that organizes a single two-dimensional dataset. In the context of fUS, a Plane would contain data acquired from equipment with the ultrasound probe fixed in one physical location. Data recorded from a second physical location after the probe has been moved would be a second, and separate, Plane object. And so on.
 
 ### `fus.Volume`
-An instance of the Volume object is designed to be used with an array of Plane objects.
+The Volume object is itself a handle class (again, don't worry) and is designed to be used with an array of Plane objects. You can think of the Volume object as a container for multiple Planes.
 
 
 ### *Example*: Creating a new Volume from data
 ```matlab
-filename = 'C:\Wherever\my\file\is\stored\My_fUS_Data.mat'
-% This file would contain a variable called 'data' with 6 dimensions
-load(filename);
-% We need to define what are the data dimensions
-dimData = {'Y','X','Planes','Time','Reps','Events'};
-% Create an new Volume object
-V = fus.Volume(data,dimData);
-% optionally set the Volume's name
-[~,V.Name,~] = fileparts(filename);
-disp(V)
+    filename = 'C:\Wherever\my\file\is\stored\My_fUS_Data.mat'
+    % This file would contain a variable called 'data' with 6 dimensions
+    load(filename);
+    % We need to define what are the data dimensions
+    dimData = {'Y','X','Planes','Time','Reps','Events'};
+    % Create an new Volume object
+    V = fus.Volume(data,dimData);
+    % optionally set the Volume's name
+    [~,V.Name,~] = fileparts(filename);
+    disp(V)
 
-  Volume with properties:
+    Volume with properties:
 
-           UserData: []
-              Plane: [7×1 fus.Plane]
-               Name: "Data_Sright_AC"
-    realworldCoords: [0 0 0]
-       spatialTform: [1×1 affine3d]
-       spatialUnits: "mm"
-    useSpatialTform: 1
-             active: [1 1 1 1 1 1 1]
-               nYXP: [78 128 7]
-            nPlanes: 7
-            nFrames: 17
-              nDims: 6
-        volDimSizes: [78 128 7 5 20 17]
-        volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
-               Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+            UserData: []
+                Plane: [7×1 fus.Plane]
+                Name: "Data_Sright_AC"
+        realworldCoords: [0 0 0]
+        spatialTform: [1×1 affine3d]
+        spatialUnits: "mm"
+        useSpatialTform: 1
+                active: [1 1 1 1 1 1 1]
+                nYXP: [78 128 7]
+                nPlanes: 7
+                nFrames: 17
+                nDims: 6
+            volDimSizes: [78 128 7 5 20 17]
+            volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
+                Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+```
+
+## Brief Note on Object Syntax and Usage
+
+
+
+### *Example*: Visualze the Volume Planes as a montage
+```matlab
+    figure;
+    V.montage
 ```
