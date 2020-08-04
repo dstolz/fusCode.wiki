@@ -1,20 +1,22 @@
 # Introduction
 fusCode uses an object oriented approach to handling functional ultrasound (fUS) data which consists of one or more 2D planes. Really, this object can handle any data that can be described as one or more 2D planes, but the focus has been on fUS applications. 
 
+This toolbox was designed to decrease code redundancy and increase usability, while providing a common useable format for manipulating this type of data.
+
 This software was created using Matlab version 2020a and uses features from the following toolboxes:
 - *Required*
-    -  Statistics and Machine Learning toolbox: https://www.mathworks.com/products/statistics.html
-- *Optional*
-    -  Parallel Computing toolbox: https://www.mathworks.com/products/parallel-computing.html
+    -  [Statistics and Machine Learning toolbox](https://www.mathworks.com/products/statistics.html)
+- *Optional, but useful*
+    -  [Parallel Computing toolbox](https://www.mathworks.com/products/parallel-computing.html)
 
 Here are a few resources for more information on object oriented programming in Matlab: 
-- [https://www.mathworks.com/help/matlab/object-oriented-design-with-matlab.html](https://www.mathworks.com/help/matlab/object-oriented-design-with-matlab.html)
-- [https://www.mathworks.com/company/newsletters/articles/inside-matlab-objects-in-r2008a.html](https://www.mathworks.com/company/newsletters/articles/inside-matlab-objects-in-r2008a.html)
-- [https://uglyduckling.nl/blog/software/matlab/demo-how-to-create-objects-using-oop-in-matlab-in-under-10-minutes/](https://uglyduckling.nl/blog/software/matlab/demo-how-to-create-objects-using-oop-in-matlab-in-under-10-minutes/)
+- https://www.mathworks.com/help/matlab/object-oriented-design-with-matlab.html
+- https://www.mathworks.com/company/newsletters/articles/inside-matlab-objects-in-r2008a.html
+- https://uglyduckling.nl/blog/software/matlab/demo-how-to-create-objects-using-oop-in-matlab-in-under-10-minutes/
 
 ---
 ## Installation
-You can grab the latest version of the fusCode toolbox from Github ([https://github.com/dstolz/fusCode](https://github.com/dstolz/fusCode)). There are two ways you can access the code: 1. Using git (recommended) or 2. download files as a zip.
+You can grab the latest version of the fusCode toolbox from Github (https://github.com/dstolz/fusCode). There are two ways you can access the code: 1. Using git (recommended) or 2. download files as a zip.
 
 #### 1a. Using git (recommended)
 - If you don't already have a git client installed, you will need to get one. Choose one of the following (or the million other options on the web):
@@ -23,8 +25,10 @@ You can grab the latest version of the fusCode toolbox from Github ([https://git
     - SmartGit is a more powerful graphical interface for more advanced users. It is free for non-commercial users: https://www.syntevo.com/smartgit/
 - Use your git client to clone the fusCode repository: https://github.com/dstolz/fusCode.git
     - If using the git command line use:
-        >`cd c:/path/to/software/`<br>
-        >`git clone https://github.com/dstolz/fusCode.git`
+    ```cmd
+    cd c:/path_to/software/
+    git clone https://github.com/dstolz/fusCode.git
+    ```
 
 #### 1b. Download files as a zip
 - This is the easiest option for those unfamiliar with git, but has the drawback of not being able to keep up-to-date with developments and not being able to contribute code to the repository.
@@ -32,17 +36,62 @@ You can grab the latest version of the fusCode toolbox from Github ([https://git
 
 #### 2. Adding to Matlab's path
 - Launch Matlab as you normally would.
-- 
+- In Matlab's command window or, better yet, in your `startup` script (use: `edit startup`), enter the following:
+    ```matlab
+    addpath(genpath('C:\path_to\the\toolbox\fusCode\'))
+    ```
+- You may save the path for future sessions using `savepath`, or just keep it in the `startup` script and the toolbox paths will be set each time you launch Matlab.
+
+#### 3. Make sure everything's working
+- Run the following in Matlab's command window:
+    ```matlab
+    which fus.Volume
+    ```
+- You should see something like the following printed in response:
+    ```matlab
+    C:\path\to\the\toolbox\fusCode\obj\+fus\@Volume\Volume.m  % fus.Volume constructor
+    ```
 
 ---
+
 ## Basic Scheme
 There are two main objects (classes) in the +fus toolbox: `fus.Plane` (aka "Plane") and `fus.Volume` (aka "Volume"). Other objects are included in the fus toolbox, but are mainly utilized by the Plane and Volume objects and will be described later. 
-
 
 ### `fus.Plane`
 The Plane object is a handle class (don't worry if you don't know what this is exactly) that organizes a single two-dimensional dataset. In the context of fUS, a Plane would contain data acquired from equipment with the ultrasound probe fixed in one physical location. Data recorded from a second physical location after the probe has been moved would be a second, and separate, Plane object. And so on.
 
-
-
 ### `fus.Volume`
 An instance of the Volume object is designed to be used with an array of Plane objects.
+
+
+### *Example*: Creating a new Volume from data
+```matlab
+filename = 'C:\Wherever\my\file\is\stored\My_fUS_Data.mat'
+% This file would contain a variable called 'data' with 6 dimensions
+load(filename);
+% We need to define what are the data dimensions
+dimData = {'Y','X','Planes','Time','Reps','Events'};
+% Create an new Volume object
+V = fus.Volume(data,dimData);
+% optionally set the Volume's name
+[~,V.Name,~] = fileparts(filename);
+disp(V)
+
+  Volume with properties:
+
+           UserData: []
+              Plane: [7×1 fus.Plane]
+               Name: "Data_Sright_AC"
+    realworldCoords: [0 0 0]
+       spatialTform: [1×1 affine3d]
+       spatialUnits: "mm"
+    useSpatialTform: 1
+             active: [1 1 1 1 1 1 1]
+               nYXP: [78 128 7]
+            nPlanes: 7
+            nFrames: 17
+              nDims: 6
+        volDimSizes: [78 128 7 5 20 17]
+        volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
+               Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+```
