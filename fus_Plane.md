@@ -3,10 +3,25 @@ The Plane object is a handle class (don't worry if you don't know what this is e
 
 ## User-Modifiable Properties
 - `id`
+    - scalar, positive, finite integer (uint16)
+    - default = 1
+    - Numerical id for each plane. Must be unique when used in a Volume.
 - `Name`
+    - 1xN character string
+    - default = 'plane'
+    - Optionally gives a name to the plane
 - `Fs`
+    - scalar, positive, finite double
+    - default = 1
+    - Sets the sampling frequency (rate) of the time dimension. Specified in Hz.
 - `timeDimName`
+    - 1xN character string
+    - default = 'Time';
+    - Indicate which named dimension contains time.
 - `eventDimName`
+    - 1xN character string
+    - default = 'Time';
+    - Indicate which named dimension contains time.
 - `repsDimName`
 - `Mask`
 - `useMask`
@@ -17,16 +32,16 @@ The Plane object is a handle class (don't worry if you don't know what this is e
 - `UserData`
 
 ## Dependent Properties - computed on return
-- dataDimsStr
-- dim
-- dimOrder
-- dimSizes
-- eventDim
-- nDims
-- nFrames
-- num
-- repsDim
-- timeDim
+- `dataDimsStr`
+- `dim`
+- `dimOrder`
+- `dimSizes`
+- `eventDim`
+- `nDims`
+- `nFrames`
+- `num`
+- `repsDim`
+- `timeDim`
 
 ## Methods
 - `set_Data`

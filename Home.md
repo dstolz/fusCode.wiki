@@ -7,7 +7,7 @@
 ## Introduction<a name="#intro"></a>
 fusCode uses an object oriented approach to handling functional ultrasound (fUS) data which consists of one or more 2D planes. Really, this object can handle any data that can be described as one or more 2D planes, but the focus has been on fUS applications. 
 
-This toolbox was designed to decrease code redundancy and increase usability, while providing a common useable format for manipulating this type of data.
+This toolbox was designed to decrease code redundancy and increase usability, while providing a common format for manipulating this type of data. The objects are designed to allow for flexibility in the dimensions of the data.
 
 This software was created using Matlab version 2020a and uses features from the following toolboxes:
 - *Required*
