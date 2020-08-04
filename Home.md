@@ -7,7 +7,7 @@ See this website for an introduction to object oriented programming in Matlab: [
 There are two main objects (classes) in the +fus toolbox: `fus.Plane` (aka "Plane") and `fus.Volume` (aka "Volume"). Other objects are included in the fus toolbox, but are mainly utilized by the Plane and Volume objects and will be described later. 
 
 ### `fus.Plane`
-
+The Plane object is a handle class that organizes a single two-dimensional dataset. In the context of fUS, a Plane would contain data acquired from equipment with the ultrasound probe fixed in one physical location. Data recorded from a second physical location after the probe has been moved would be a second, and separate, Plane object. And so on.
 
 ### `fus.Volume`
 An instance of the Volume object is designed to be used with an array of Plane objects.
