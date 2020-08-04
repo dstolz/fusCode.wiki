@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 fusCode uses an object oriented approach to handling functional ultrasound (fUS) data which consists of one or more 2D planes. Really, this object can handle any data that can be described as one or more 2D planes, but the focus has been on fUS applications. 
 
 This toolbox was designed to decrease code redundancy and increase usability, while providing a common useable format for manipulating this type of data.
@@ -15,7 +15,12 @@ Here are a few resources for more information on object oriented programming in 
 - https://uglyduckling.nl/blog/software/matlab/demo-how-to-create-objects-using-oop-in-matlab-in-under-10-minutes/
 
 ---
-## Installation
+## Table of Contents
+1. [Installation](#installation)
+1. [Basic Scheme](#basic_scheme)
+1. [Brief Note on Object Syntax and Usage](#usage_note)
+---
+## Installation <a name="#installation"></a>
 You can grab the latest version of the fusCode toolbox from Github (https://github.com/dstolz/fusCode). There are two ways you can access the code: 1. Using git (recommended) or 2. download files as a zip.
 
 #### 1a. Using git (recommended)
@@ -54,7 +59,7 @@ You can grab the latest version of the fusCode toolbox from Github (https://gith
 
 ---
 
-## Basic Scheme
+## Basic Scheme <a name="basic_scheme"></a>
 There are two main objects (classes) in the +fus toolbox: `fus.Plane` (aka "Plane") and `fus.Volume` (aka "Volume"). Other objects are included in the fus toolbox, but are mainly utilized by the Plane and Volume objects and will be described later. 
 
 ### `fus.Plane`
@@ -95,9 +100,19 @@ The Volume object is itself a handle class (again, don't worry) and is designed 
             volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
                 Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
 ```
+---
+## Brief Note on Object Syntax and Usage <a name="#usage_note"></a>
+Those familiar with Matlab syntax should be accustomed to calling a function using the following syntax:
+```matlab
+    data = rand([10, 20, 12]); % random 3D data for example
+    s = some_function(data); % run some function on the data
+```
+Working with objects can use similar syntax (i.e. `some_function(data)`), but can also use a 'dot notation' syntax:
+```matlab
+    V.some_function % not really a function, but just an example
+```
 
-## Brief Note on Object Syntax and Usage
-
+The dot-notation syntax is primarily used in this toolbox to differentiate a class-specific (uses dot-notation) from a general function (dot-notation not allowed).
 
 
 ### *Example*: Visualze the Volume Planes as a montage
