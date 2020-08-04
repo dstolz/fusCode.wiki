@@ -67,7 +67,7 @@ There are two main objects (classes) in the +fus toolbox: `fus.Plane` (aka "Plan
 ### `fus.Plane`
 The Plane object is a handle class (don't worry if you don't know what this is exactly) that organizes a single two-dimensional dataset. In the context of fUS, a Plane would contain data acquired from equipment with the ultrasound probe fixed in one physical location. Data recorded from a second physical location after the probe has been moved would be a second, and separate, Plane object. And so on.
 
-* [View fus.Plane properties and their descriptions](fus.Plane)
+* [View fus.Plane properties and methods, and their descriptions](fus.Plane.md)
 
 ### `fus.Volume`
 The Volume object is itself a handle class (again, don't worry) and is designed to be used with an array of Plane objects. You can think of the Volume object as a container for multiple Planes.
