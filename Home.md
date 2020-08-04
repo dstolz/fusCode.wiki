@@ -1,4 +1,10 @@
-## Introduction
+## Table of Contents
+1. [Introduction](#intro)
+1. [Installation](#installation)
+1. [Basic Scheme](#basic_scheme)
+1. [Brief Note on Object Syntax and Usage](#usage_note)
+---
+## Introduction<a name="#intro"></a>
 fusCode uses an object oriented approach to handling functional ultrasound (fUS) data which consists of one or more 2D planes. Really, this object can handle any data that can be described as one or more 2D planes, but the focus has been on fUS applications. 
 
 This toolbox was designed to decrease code redundancy and increase usability, while providing a common useable format for manipulating this type of data.
@@ -15,13 +21,9 @@ Here are a few resources for more information on object oriented programming in 
 - https://uglyduckling.nl/blog/software/matlab/demo-how-to-create-objects-using-oop-in-matlab-in-under-10-minutes/
 
 ---
-## Table of Contents
-1. [Installation](#installation)
-1. [Basic Scheme](#basic_scheme)
-1. [Brief Note on Object Syntax and Usage](#usage_note)
----
+
 ## Installation <a name="#installation"></a>
-You can grab the latest version of the fusCode toolbox from Github (https://github.com/dstolz/fusCode). There are two ways you can access the code: 1. Using git (recommended) or 2. download files as a zip.
+You can grab the latest version of the fusCode toolbox from Github (https://github.com/dstolz/fusCode). There are two ways you can access the code: 1a. Using git (recommended) or 1b. download files as a zip.
 
 #### 1a. Using git (recommended)
 - If you don't already have a git client installed, you will need to get one. Choose one of the following (or the million other options on the web):
@@ -64,6 +66,8 @@ There are two main objects (classes) in the +fus toolbox: `fus.Plane` (aka "Plan
 
 ### `fus.Plane`
 The Plane object is a handle class (don't worry if you don't know what this is exactly) that organizes a single two-dimensional dataset. In the context of fUS, a Plane would contain data acquired from equipment with the ultrasound probe fixed in one physical location. Data recorded from a second physical location after the probe has been moved would be a second, and separate, Plane object. And so on.
+
+* [View fus.Plane properties and their descriptions](fus.Plane)
 
 ### `fus.Volume`
 The Volume object is itself a handle class (again, don't worry) and is designed to be used with an array of Plane objects. You can think of the Volume object as a container for multiple Planes.
@@ -120,3 +124,4 @@ The dot-notation syntax is primarily used in this toolbox to differentiate a cla
     figure;
     V.montage
 ```
+---
