@@ -162,8 +162,64 @@ You can view the properties of Planes within the Volume:
       transformState: 0
               Parent: [1×1 fus.Volume]
 ```
+
+### Volume Montage
+Quickly view the overall mean (over all samples) for all Planes within a Volume.
+```matlab
+>> V.montage
+```
+![Volume montage example](V_montage.png)
+
+### Batch Process Planes within a Volume
+Convenient syntax allows for batch processing of all Planes within a Volume. For example, use the `baseline_correct` function to compute the percent change from a pre-stimulus activity (here 0 to 8 seconds).
+```matlab
+>> baselineWindow = [0 8]; % seconds
+>> V.batch(@baseline_correct,baselineWindow);
+```
+
+### View the Analysis Log
+Each Plane has a log that gets updated when data is manipulated, so you know if and when analysis steps were applied.
+```matlab
+>> V.Plane(1).print_log
+
+plane - Log
+ 01. Aug.06,2020 11:38:19: Plane created
+ 02. Aug.06,2020 11:38:19: Data updated [63 128 5 10 18]; dims: Y,X,Events,Reps,Time
+ 03. Aug.06,2020 11:38:19: ROI mask initialized
+ 04. Aug.06,2020 11:40:19: Data updated [63 128 5 10 18]; dims: Y,X,Events,Reps,Time
+ 05. Aug.06,2020 11:40:19: Baseline correction, baselineWindow = [0 8]
+```
+### Update the Log Yourself
+You can also update a Plane's log using `update_log`. 
+```matlab
+>> V.Plane(1).update_log('Data log updated!')
+>> V.Plane(1).print_log
+
+plane - Log
+ 01. Aug.06,2020 11:38:19: Plane created
+ 02. Aug.06,2020 11:38:19: Data updated [63 128 5 10 18]; dims: Y,X,Events,Reps,Time
+ 03. Aug.06,2020 11:38:19: ROI mask initialized
+ 04. Aug.06,2020 11:40:19: Data updated [63 128 5 10 18]; dims: Y,X,Events,Reps,Time
+ 05. Aug.06,2020 11:40:19: Baseline correction, baselineWindow = [0 8]
+ 06. Aug.06,2020 11:49:38: Data log updated!
+```
+The `update_log` function accepts syntax like `sprintf`:
+```matlab
+>> V.Plane(1).update_log('Applied function ''%s'' to data %d times','my_function',12)
+>> V.Plane(1).print_log(1)
+
+plane - Log
+ 07. Aug.06,2020 11:52:14: Applied function 'my_function' to data 12 times
+```
+
+### Save/Load Volume object
+You can of course save and load the object using standard Matlab syntax.
+```matlab
+>> save(strcat(V.Name,'-Preprocessed.mat'),'V')
+```
+
 ### Volume Explorer
-You can use the data explorer method to visualize all Planes in a Volume and see the underlying average data within a region of interest (ROI). You can move and manipulate the ROI and the time plot will update immediately. The explorer window will also update when the object's underlying data is updated during analysis. Multiple Volumes can be compared by launching an independent explorer for each.
+You can use the data explorer method to visualize all Planes in a Volume and see the underlying average data within a region of interest (ROI). You can move and manipulate the ROI and the time plot will update immediately. The explorer window will also update when the object's underlying data is updated during analysis. Multiple Volumes can be compared by launching an independent explorer for each. Right-click plots for options.
 ```matlab
 > V.explorer % launches volume data explorer
 ```
