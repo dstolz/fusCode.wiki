@@ -12,6 +12,7 @@ This toolbox was designed to decrease code redundancy and increase usability, wh
 This software was created using Matlab version 2020a and uses features from the following toolboxes:
 - *Required*
     -  [Statistics and Machine Learning toolbox](https://www.mathworks.com/products/statistics.html)
+    -  [Image Processing toolbox](https://www.mathworks.com/products/image.html)
 - *Optional, but useful*
     -  [Parallel Computing toolbox](https://www.mathworks.com/products/parallel-computing.html)
 
