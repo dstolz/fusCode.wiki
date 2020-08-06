@@ -104,6 +104,8 @@ The Volume object is itself a handle class (again, don't worry) and is designed 
             volDimSizes: [78 128 7 5 20 17]
             volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
                 Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+
+    V.explorer; % launches volume data explorer
 ```
 ---
 ## Brief Note on Object Syntax and Usage <a name="#usage_note"></a>
