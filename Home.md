@@ -76,37 +76,48 @@ The Volume object is itself a handle class (again, don't worry) and is designed 
 
 ### *Example*: Creating a new Volume from data
 ```matlab
-    filename = 'C:\Wherever\my\file\is\stored\My_fUS_Data.mat'
     % This file would contain a variable called 'data' with 6 dimensions
+    filename = 'C:\Wherever\my\file\is\stored\My_fUS_Data.mat'    
     load(filename);
-    % We need to define what are the data dimensions
+    
+    % We need to define the data dimensions, 'Y' and 'X' must be the first two dims
     dimData = {'Y','X','Planes','Time','Reps','Events'};
+
     % Create an new Volume object
     V = fus.Volume(data,dimData);
+
     % optionally set the Volume's name
     [~,V.Name,~] = fileparts(filename);
-    disp(V)
+```
 
-    Volume with properties:
+You can view the new Volume object's properties:
+```matlab
+> disp(V)
 
-            UserData: []
-                Plane: [7×1 fus.Plane]
-                Name: "Data_Sright_AC"
+Volume with properties:
+
+        UserData: []
+        Plane: [7×1 fus.Plane]
+        Name: "My_fUS_Data"
         realworldCoords: [0 0 0]
         spatialTform: [1×1 affine3d]
         spatialUnits: "mm"
         useSpatialTform: 1
-                active: [1 1 1 1 1 1 1]
-                nYXP: [78 128 7]
-                nPlanes: 7
-                nFrames: 17
-                nDims: 6
-            volDimSizes: [78 128 7 5 20 17]
-            volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
-                Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-
-    V.explorer; % launches volume data explorer
+        active: [1 1 1 1 1 1 1]
+        nYXP: [78 128 7]
+        nPlanes: 7
+        nFrames: 17
+        nDims: 6
+        volDimSizes: [78 128 7 5 20 17]
+        volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
+        Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
 ```
+
+You can call the data explorer method to visualize all Planes and see the underlying average data within a region of interest.
+```matlab
+> V.explorer; % launches volume data explorer
+```
+![Volume explorer example](V_explorer_example.png)
 ---
 ## Brief Note on Object Syntax and Usage <a name="#usage_note"></a>
 Those familiar with Matlab syntax should be accustomed to calling a function using the following syntax:
