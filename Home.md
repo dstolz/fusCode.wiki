@@ -2,6 +2,7 @@
 1. [Introduction](#intro)
 1. [Installation](#installation)
 1. [Basic Scheme](#basic_scheme)
+1. [Examples](#examples)
 1. [Brief Note on Object Syntax and Usage](#usage_note)
 ---
 ## Introduction<a name="#intro"></a>
@@ -73,8 +74,9 @@ The Plane object is a handle class (don't worry if you don't know what this is e
 ### `fus.Volume`
 The Volume object is itself a handle class (again, don't worry) and is designed to be used with an array of Plane objects. You can think of the Volume object as a container for multiple Planes.
 
-
-### *Example*: Creating a new Volume from data
+---
+## Some quick examples <a name="examples"></a>
+### Creating a new Volume from data
 ```matlab
     % This file would contain a variable called 'data' with 6 dimensions
     filename = 'C:\Wherever\my\file\is\stored\My_fUS_Data.mat'    
@@ -90,34 +92,84 @@ The Volume object is itself a handle class (again, don't worry) and is designed 
     [~,V.Name,~] = fileparts(filename);
 ```
 
+### View object properties
 You can view the new Volume object's properties:
 ```matlab
 > disp(V)
 
 Volume with properties:
 
-        UserData: []
-        Plane: [7×1 fus.Plane]
-        Name: "My_fUS_Data"
-        realworldCoords: [0 0 0]
-        spatialTform: [1×1 affine3d]
-        spatialUnits: "mm"
-        useSpatialTform: 1
-        active: [1 1 1 1 1 1 1]
-        nYXP: [78 128 7]
-        nPlanes: 7
-        nFrames: 17
-        nDims: 6
-        volDimSizes: [78 128 7 5 20 17]
-        volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
-        Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-```
+  Volume with properties:
 
-You can call the data explorer method to visualize all Planes and see the underlying average data within a region of interest.
+           UserData: []
+              Plane: [21×1 fus.Plane]
+               Name: "My_fUS_Data"
+    realworldCoords: [0 0 0]
+       spatialTform: [1×1 affine3d]
+       spatialUnits: "mm"
+    useSpatialTform: 1
+             active: [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21]
+               nYXP: [63 128 21]
+            nPlanes: 21
+            nFrames: 18
+              nDims: 6
+        volDimSizes: [63 128 21 5 10 18]
+        volDimOrder: {'Y'  'X'  'Planes'  'Events'  'Reps'  'Time'}
+               Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17]
+```
+You can view the properties of Planes within the Volume:
 ```matlab
-> V.explorer; % launches volume data explorer
+> disp(V.Plane(1))
+  Plane with properties:
+
+                  id: 1
+            UserData: []
+                Name: 'plane'
+                Mask: [1×1 fus.Mask]
+               Event: [0×1 fus.Event]
+          Structural: [63×128 single]
+             bgPlane: [1×1 fus.Plane]
+             fgPlane: [1×1 fus.Plane]
+     useSpatialTform: 1
+                role: 'plane'
+       dataThreshold: 1
+                  Fs: 1
+    dispTransparency: 0
+            colormap: [256×3 double]
+         spatialDims: [0.1000 0.1000 0.3000]
+       spatialCoords: [0 0 0]
+        spatialUnits: "mm"
+        spatialTform: [1×1 affine2d]
+             useMask: 1
+         timeDimName: 'Time'
+        eventDimName: 'Events'
+         repsDimName: 'Reps'
+                 dim: [1×1 struct]
+                 num: [1×1 struct]
+            dimSizes: [63 128 5 10 18]
+            dimOrder: {'Y'  'X'  'Events'  'Reps'  'Time'}
+               nDims: 5
+                Time: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17]
+             nFrames: 18
+            FullName: "Boubenec_Data_Bright_AC - Plane 1"
+             timeDim: 5
+            eventDim: 3
+             repsDim: 4
+                Data: [5-D single]
+            dataDims: {'Y'  'X'  'Events'  'Reps'  'Time'}
+                 Log: [15×1 struct]
+                 nYX: [63 128]
+      transformState: 0
+              Parent: [1×1 fus.Volume]
+```
+### Volume Explorer
+You can use the data explorer method to visualize all Planes in a Volume and see the underlying average data within a region of interest (ROI). You can move and manipulate the ROI and the time plot will update immediately. The explorer window will also update when the object's underlying data is updated during analysis. Multiple Volumes can be compared by launching an independent explorer for each.
+```matlab
+> V.explorer % launches volume data explorer
 ```
 ![Volume explorer example](V_explorer_example.png)
+
+
 ---
 ## Brief Note on Object Syntax and Usage <a name="#usage_note"></a>
 Those familiar with Matlab syntax should be accustomed to calling a function using the following syntax:
