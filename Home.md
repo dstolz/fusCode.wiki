@@ -226,11 +226,35 @@ You can of course save and load the object using standard Matlab syntax.
 ### <u>Volume Explorer</u>
 You can use the data explorer method to visualize all Planes in a Volume and see the underlying average data within a region of interest (ROI). You can move and manipulate the ROI and the time plot will update immediately. The explorer window will also update when the object's underlying data is updated during analysis. Multiple Volumes can be compared by launching an independent explorer for each. Right-click plots for options.
 ```matlab
-> V.explorer % launches volume data explorer
+>> V.explorer % launches volume data explorer
 ```
 ![Volume explorer example](V_explorer_example.png)
 
+### <u>Reshaping Data</u>
+Use `reshape_data` to manipulate Plane data into a different shape using dimension labels. Note that this function does not alter the actual data. Use `set_Data` to do that. 
 
+The function can also combine dimensions using an asterisk, `'*'`, joining multiple dimension labels; for example: reshape `'Y'` and `'X'` dimensions into a single dimension with all voxels using `'Y*X'`. Using an empty label, `''`, will combine all unspecified dimensions. Here's an example:
+```matlab
+>> V.Plane(1).dimOrder
+
+ans =
+
+  1×5 cell array
+
+    {'Y'}    {'X'}    {'Events'}    {'Reps'}    {'Time'}
+
+>> V.Plane(1).dimSizes
+
+ans =
+
+    63   128     5    10    18
+
+>> d = V.Plane(1).reshape_data({'Y*X','','Time'});
+>> whos d
+  Name         Size                  Bytes  Class     Attributes
+
+  d         8064x50x18            29030400  single              
+```
 ---
 ## Brief Note on Object Syntax and Usage <a name="#usage_note"></a>
 Those familiar with Matlab syntax should be accustomed to calling a function using the following syntax:
